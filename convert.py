@@ -27,7 +27,7 @@ inputs = {'sidd32': load(f'{sp}/mprnet/in-noisy.png'), 'gopro32': load(f'{sp}/mp
 names = {'sidd32': 'NAFNet-Denoise', 'gopro32': 'NAFNet-Deblur'}
 for key, cfg in configs.items():
     net = NAFNet(**cfg)
-    state = torch.load(f'{key}.pth', map_location='cpu', weights_only=False)
+    state = torch.load(f'{key}.pth', map_location='cpu', weights_only=True)
     state = state.get('params', state)
     missing = net.load_state_dict(state, strict=True)
     model = Wrapped(net).eval()
